@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ters Renk Kamera</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+}
+
+video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+
+    /* Renkleri ters çevirir */
+    filter: invert(1);
+}
+</style>
+
+</head>
+
+<body>
+
+<video id="camera" autoplay playsinline></video>
+
+<script>
+const video = document.getElementById("camera");
+
+navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "environment" },
+    audio: false
+})
+.then(stream => {
+    video.srcObject = stream;
+})
+.catch(err => {
+    alert("Kamera açılamadı: " + err);
+});
+</script>
+
+</body>
+</html>
